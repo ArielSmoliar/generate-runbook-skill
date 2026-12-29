@@ -1,38 +1,46 @@
 {
-  "name": "generate-runbook",
-  "version": "0.4.0",
-  "description": "Create and validate safety-gated operational runbooks.",
   "author": {
     "name": "Ariel Smoliar",
     "url": "https://github.com/ArielSmoliar"
   },
+  "description": "Turn recurring work and rough notes into reusable checklists. Create, review, dry-run and resume operational runbooks.",
   "homepage": "https://github.com/ArielSmoliar/generate-runbook-skill",
-  "repository": "https://github.com/ArielSmoliar/generate-runbook-skill",
-  "license": "Apache-2.0",
   "keywords": [
     "runbook",
     "operations",
     "incident-response",
     "deployment",
-    "safety"
+    "safety",
+    "checklist",
+    "onboarding",
+    "SOP",
+    "product-launch",
+    "handoff"
   ],
+  "license": "Apache-2.0",
+  "name": "generate-runbook",
+  "repository": "https://github.com/ArielSmoliar/generate-runbook-skill",
+  "version": "0.5.0",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Generate Runbook",
-    "shortDescription": "Create safe, executable operational runbooks.",
-    "longDescription": "Generate, review, dry-run, execute, validate, and audit operational runbooks with preservation requirements, approval gates, verification, stop conditions, evidence rules, and rollback coverage.",
-    "developerName": "Ariel Smoliar",
-    "category": "Productivity",
-    "composerIcon": "./assets/composer-icon.png",
-    "logo": "./assets/logo.png",
     "capabilities": [
       "Write"
     ],
-    "websiteURL": "https://github.com/ArielSmoliar/generate-runbook-skill",
+    "category": "Productivity",
+    "composerIcon": "./assets/composer-icon.png",
     "defaultPrompt": [
-      "Create a deployment runbook for this service.",
-      "Review this runbook for unsafe or missing steps.",
-      "Dry-run this migration procedure without changing state."
-    ]
+      "Help me turn a recurring task into a reusable checklist. Ask me one question at a time.",
+      "Create a runbook for launching a new product feature, from planning to post-launch monitoring.",
+      "Review my existing procedure and find missing steps, risks and recovery options."
+    ],
+    "developerName": "Ariel Smoliar",
+    "displayName": "Generate Runbook",
+    "logo": "./assets/logo.png",
+    "longDescription": "Describe a task in one sentence or paste rough notes. Generate Runbook turns them into a checklist you can reuse. Start with a new hire’s first day, a weekly report or a feature launch.\n\nGet a short draft with steps you can check off, a way to tell when you’re done and a clear point to pause if something goes wrong. Fill in missing details one question at a time.\n\nAlready have a procedure? Paste a version with sensitive details removed. Find missing checks, unclear responsibilities and recovery gaps.\n\nFor deployments, incidents and migrations, build a full runbook with approval gates, verification and rollback steps. Dry-run the plan or resume from an execution record you provide. Execution depends on available tools, verified conditions and your authorization.",
+    "privacyPolicyURL": "https://github.com/ArielSmoliar/generate-runbook-skill/blob/main/docs/privacy.md",
+    "shortDescription": "Turn tasks into checklists",
+    "supportURL": "https://github.com/ArielSmoliar/generate-runbook-skill/blob/main/docs/support.md",
+    "termsOfServiceURL": "https://github.com/ArielSmoliar/generate-runbook-skill/blob/main/docs/terms.md",
+    "websiteURL": "https://github.com/ArielSmoliar/generate-runbook-skill"
   }
 }

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Runbook Generator"
-  short_description: "Create safe, executable operational runbooks"
-  default_prompt: "Use $generate-runbook to create a validated operational runbook for this workflow."
+  display_name: "Generate Runbook"
+  short_description: "Turn tasks into checklists"
+  default_prompt: "Use $generate-runbook to turn a recurring task into a reusable checklist. Ask me one question at a time."

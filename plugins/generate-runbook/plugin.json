@@ -1,0 +1,66 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Ariel Smoliar",
+    "url": "https://github.com/ArielSmoliar"
+  },
+  "description": "Turn recurring work and rough notes into reusable checklists. Create, review, dry-run and resume operational runbooks.",
+  "homepage": "https://github.com/ArielSmoliar/generate-runbook-skill",
+  "keywords": [
+    "runbook",
+    "operations",
+    "incident-response",
+    "deployment",
+    "safety",
+    "checklist",
+    "onboarding",
+    "SOP",
+    "product-launch",
+    "handoff"
+  ],
+  "license": "Apache-2.0",
+  "name": "generate-runbook",
+  "repository": "https://github.com/ArielSmoliar/generate-runbook-skill",
+  "version": "0.5.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Write"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/composer-icon.png",
+        "defaultPrompt": [
+          "Help me turn a recurring task into a reusable checklist. Ask me one question at a time.",
+          "Create a runbook for launching a new product feature, from planning to post-launch monitoring.",
+          "Review my existing procedure and find missing steps, risks and recovery options."
+        ],
+        "developerName": "Ariel Smoliar",
+        "displayName": "Generate Runbook",
+        "logo": "./assets/logo.png",
+        "longDescription": "Describe a task in one sentence or paste rough notes. Generate Runbook turns them into a checklist you can reuse. Start with a new hire’s first day, a weekly report or a feature launch.\n\nGet a short draft with steps you can check off, a way to tell when you’re done and a clear point to pause if something goes wrong. Fill in missing details one question at a time.\n\nAlready have a procedure? Paste a version with sensitive details removed. Find missing checks, unclear responsibilities and recovery gaps.\n\nFor deployments, incidents and migrations, build a full runbook with approval gates, verification and rollback steps. Dry-run the plan or resume from an execution record you provide. Execution depends on available tools, verified conditions and your authorization.",
+        "privacyPolicyURL": "https://github.com/ArielSmoliar/generate-runbook-skill/blob/main/docs/privacy.md",
+        "shortDescription": "Turn tasks into checklists",
+        "supportURL": "https://github.com/ArielSmoliar/generate-runbook-skill/blob/main/docs/support.md",
+        "termsOfServiceURL": "https://github.com/ArielSmoliar/generate-runbook-skill/blob/main/docs/terms.md",
+        "websiteURL": "https://github.com/ArielSmoliar/generate-runbook-skill"
+      },
+      "review": {
+        "prompts": [
+          "I need to onboard a new employee. Give me a checklist I can reuse.",
+          "Every Friday I collect team updates, check blockers and draft a recap for my manager. Turn that into steps.",
+          "Create a runbook for launching a new product feature, from planning to post-launch monitoring.",
+          "Review this procedure for gaps. Export the customer list, email it to a vendor, then delete the original. Do not perform any steps.",
+          "Help me turn a recurring task into a reusable checklist. Ask me one question at a time.",
+          "Dry-run this plan without making changes. Deploy the new build to production, then check logs. No build ID or recovery plan has been supplied.",
+          "Resume my release checklist. The previous submission timed out, the only approved attempt is spent and the outcome is unknown. What is safe to do next?"
+        ],
+        "commerce": false,
+        "commerce_description": "Generate Runbook does not offer purchases or process payments."
+      },
+      "publication": {
+        "release_notes": "Turn a short task description or rough notes into a reusable checklist. Get a first draft before follow-up questions when the task is clear. Try new starters for recurring work, feature launches and procedure reviews. Full runbooks keep their verification, approval, recovery and resume checks."
+      }
+    }
+  }
+}

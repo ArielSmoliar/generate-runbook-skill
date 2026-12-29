@@ -4,21 +4,26 @@
     "name": "Ariel Smoliar"
   },
   "metadata": {
-    "description": "Operational runbook skills for safe releases, incidents, migrations, and recurring procedures."
+    "description": "Turn recurring work and rough notes into reusable checklists. Create, review, dry-run and resume operational runbooks."
   },
   "plugins": [
     {
       "name": "generate-runbook",
       "source": "./plugins/generate-runbook",
-      "description": "Create and validate safety-gated operational runbooks.",
-      "version": "0.4.0",
+      "description": "Turn recurring work and rough notes into reusable checklists. Create, review, dry-run and resume operational runbooks.",
+      "version": "0.5.0",
       "category": "Productivity",
       "tags": [
         "runbook",
         "operations",
         "incident-response",
         "deployment",
-        "safety"
+        "safety",
+        "checklist",
+        "onboarding",
+        "SOP",
+        "product-launch",
+        "handoff"
       ]
     }
   ]
