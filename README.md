@@ -1,18 +1,35 @@
 # Generate Runbook
 
-A portable Codex and Claude Code plugin for creating, reviewing, validating, dry-running, executing, and auditing operational runbooks.
+Describe a recurring task, paste rough notes or bring an existing procedure.
+Generate Runbook can draft a reusable checklist, review a handoff or build a
+full operational runbook with verification, approvals and recovery steps.
 
-Create a procedure another operator or agent can follow, verify, and resume.
-Each runbook defines its target, preservation requirements, approval boundaries,
-stop conditions, verification steps, and recovery path.
-
-**Version:** `0.4.0`. [Release downloads](https://github.com/ArielSmoliar/generate-runbook-skill/releases/tag/v0.4.0).
-The validation modes and execution-record workflow below require version 0.4.0
-or later. Licensed under Apache 2.0.
+**Version 0.5.0** · [Published releases](https://github.com/ArielSmoliar/generate-runbook-skill/releases) · Apache 2.0
 
 [Privacy](docs/privacy.md) · [Terms](docs/terms.md) · [Support](docs/support.md)
 
-## What's new in 0.4.0
+## Try it
+
+> Every Friday I collect project updates, check blockers and write a recap for my manager. Turn that into a checklist.
+
+Start with a short draft in chat. Check the order, the point to pause and the
+completion check. Add missing context a question at a time. A generic planning
+draft needs no repository or setup. Keep a copy if you want to reuse it.
+
+> Review our handoff. We post the report before the owner checks the figures. What could go wrong?
+
+Get the most important gap first, its consequences and a suggested change.
+Remove sensitive details before pasting a procedure.
+
+## Changes in 0.5.0
+
+- New starters cover recurring tasks, a feature launch and reviewing a procedure.
+- Plain-language requests for onboarding, handoffs and recurring work can select the skill.
+- A short checklist is for planning only. Execution, resume and consequential changes
+  use the full workflow below. Before acting, verify the target and permissions
+  and run the readiness checks.
+
+## Full runbooks and execution records
 
 | Improvement | What it changes |
 |---|---|
@@ -125,13 +142,8 @@ Claude can also load it automatically for runbook, playbook, SOP, launch checkli
 
 Users who prefer the standalone skill can still install it without the plugin layer.
 
-Clone the versioned release source:
-
-```bash
-git clone --branch v0.4.0 --depth 1 \
-  https://github.com/ArielSmoliar/generate-runbook-skill.git
-cd generate-runbook-skill
-```
+Start in the extracted source directory or a verified checkout of the version
+you want. Check `VERSION` before installing.
 
 Install for Codex, Claude Code, or both:
 
@@ -142,8 +154,7 @@ python3 plugins/generate-runbook/skills/generate-runbook/scripts/install_skill.p
 ```
 
 An existing direct installation is preserved unless the user explicitly passes
-`--force`. To install development changes, run the installer from the verified
-candidate checkout instead of the published-tag checkout above.
+`--force`. Keep a backup of any local changes before replacing an installation.
 
 ### Keep installed copies consistent
 
@@ -219,13 +230,14 @@ python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py \
 claude plugin validate .
 ```
 
+### Historical verification for 0.4.0
+
 The 0.4.0 candidate passed 24 skill-script tests, three release-package tests,
 and three independent synthetic forward-test requests. Release tests verify
 checksums, reproducibility, packaged README links, and clean standalone installs
 into isolated Codex and Claude directories, including the installed test suite
 and preservation of existing copies. They do not test live discovery or model
-behavior inside either host application. The [evaluation catalog](evals/evals.json) contains 15
-scenarios; it is not an automated end-to-end agent test runner. Read the
+behavior inside either host application. The [evaluation catalog](evals/evals.json) also includes newer scenarios for manual testing. Read the
 [candidate evaluation report](evals/results-execution-readiness.md) for observed
 behavior and limits. These results do not establish production safety.
 
@@ -242,5 +254,15 @@ Build the deterministic standalone ZIP and SHA-256 checksum:
 ```bash
 python3 scripts/build_release.py
 ```
+
+For the OpenAI directory, build the single-plugin ZIP separately.
+
+```bash
+python3 scripts/build_release.py --submission
+```
+
+Only the file ending in `-submission.zip` is for the OpenAI portal. Use the
+[submission notes](submission/official-marketplaces.md) to review the listing
+and try the sample prompts.
 
 Never add user profiles, credentials, private infrastructure identifiers, or generated operational evidence to this repository.

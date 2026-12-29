@@ -22,6 +22,7 @@ INCLUDED_ROOTS = (
     "evals",
     "plugins",
     "scripts",
+    "submission",
 )
 
 
@@ -39,10 +40,35 @@ def included_files() -> list[tuple[Path, str]]:
     return files
 
 
-def build(output_directory: Path) -> tuple[Path, Path]:
+def submission_files() -> list[tuple[Path, str]]:
+    """Package one portable plugin, excluding marketplace and development files."""
+    plugin = ROOT / "plugins/generate-runbook"
+    skill = "skills/generate-runbook"
+    paths = [
+        "plugin.json", "assets/logo.png", "assets/composer-icon.png",
+        f"{skill}/SKILL.md", f"{skill}/agents/openai.yaml",
+        f"{skill}/scripts/validate_runbook.py",
+        f"{skill}/scripts/inspect_repository_target.py",
+        f"{skill}/scripts/check_runbook_drift.py",
+    ]
+    for folder in ("assets", "references"):
+        paths.extend(sorted(p.relative_to(plugin).as_posix()
+                            for p in (plugin / skill / folder).glob("*.md")))
+    files = [(ROOT / "LICENSE", "LICENSE")]
+    for name in paths:
+        path = plugin / name
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError(f"Missing or linked plugin file: {name}")
+        files.append((path, name))
+    return files
+
+
+def build(output_directory: Path, *, submission: bool = False) -> tuple[Path, Path]:
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     output_directory.mkdir(parents=True, exist_ok=True)
-    archive = output_directory / f"generate-runbook-v{version}.zip"
+    suffix = "-submission" if submission else ""
+    archive = output_directory / f"generate-runbook-v{version}{suffix}.zip"
+    files = submission_files() if submission else included_files()
 
     with tempfile.NamedTemporaryFile(
         dir=output_directory, prefix=".generate-runbook-", suffix=".zip", delete=False
@@ -53,7 +79,7 @@ def build(output_directory: Path) -> tuple[Path, Path]:
         with zipfile.ZipFile(
             temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
         ) as bundle:
-            for source, archive_name in included_files():
+            for source, archive_name in files:
                 info = zipfile.ZipInfo(archive_name, FIXED_TIME)
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = (0o755 if source.suffix == ".py" else 0o644) << 16
@@ -71,8 +97,10 @@ def build(output_directory: Path) -> tuple[Path, Path]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    parser.add_argument("--submission", action="store_true",
+                        help="Build a standalone OpenAI directory upload")
     args = parser.parse_args()
-    archive, checksum = build(args.output.resolve())
+    archive, checksum = build(args.output.resolve(), submission=args.submission)
     print(f"BUILT: {archive}")
     print(f"SHA256: {checksum}")
     return 0

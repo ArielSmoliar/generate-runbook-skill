@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -42,6 +43,45 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(digest, hashlib.sha256(self.archive.read_bytes()).hexdigest())
         other, _ = build_release.build(self.root / "second-release")
         self.assertEqual(self.archive.read_bytes(), other.read_bytes())
+
+    def test_directory_upload(self) -> None:
+        archive, _ = build_release.build(self.root / "one", submission=True)
+        second, _ = build_release.build(self.root / "two", submission=True)
+        self.assertEqual(archive.read_bytes(), second.read_bytes())
+        with zipfile.ZipFile(archive) as bundle:
+            self.assertIsNone(bundle.testzip())
+            names = bundle.namelist()
+            self.assertEqual(len(names), len(set(names)))
+            self.assertEqual({Path(n).parts[0] for n in names},
+                             {"plugin.json", "assets", "skills", "LICENSE"})
+            manifest = json.loads(bundle.read("plugin.json"))
+            listing = manifest["extensions"]["com.openai"]["interface"]
+            for key in ("logo", "composerIcon"):
+                self.assertIn(Path(listing[key]).as_posix(), names)
+            prefix = "skills/generate-runbook/"
+            instructions = bundle.read(prefix + "SKILL.md").decode()
+            for path in re.findall(r"`((?:assets|scripts|references)/[^\s`]+)", instructions):
+                self.assertIn(prefix + path, names)
+            self.assertNotIn(prefix + "scripts/install_skill.py", names)
+            bundle.extractall(self.root / "upload")
+
+        # Exercise the actual example and validator shipped in the directory ZIP.
+        example = self.root / "short.md"
+        example.write_text("\n".join(line[2:] for line in instructions.splitlines()
+                                     if line.startswith("> ")), encoding="utf-8")
+        text = example.read_text(encoding="utf-8")
+        self.assertIn("Draft", text)
+        self.assertIn("**Pause**", text)
+        self.assertIn("**Done**", text)
+        self.assertTrue(3 <= text.count("- [ ]") <= 6)
+        self.assertEqual(text.count("?"), 1)
+        skill = self.root / "upload" / prefix
+        validator = skill / "scripts/validate_runbook.py"
+        result = self.run_cli(validator, example, "--mode", "ready")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("missing required section", result.stdout + result.stderr)
+        result = self.run_cli(validator, skill / "assets/runbook-template.md", "--mode", "draft")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_readme_links_and_manifests_survive_packaging(self) -> None:
         readme = (self.unpacked / "README.md").read_text(encoding="utf-8")
